@@ -1,0 +1,70 @@
+# ----------------------------------------------------------------------
+# 🛡️ SECRETS & ENVIRONMENT (Das Wichtigste zuerst)
+# ----------------------------------------------------------------------
+.env
+.env.*.local
+*.pem
+*.key
+
+# ----------------------------------------------------------------------
+# 🦀 RUST (Backend)
+# ----------------------------------------------------------------------
+# Build Artifacts (Das wird riesig, bloß nicht committen)
+target/
+**/target/
+
+# Backup Files
+**/*.rs.bk
+
+# Cargo.lock:
+# Bei Applikationen (wie hier) COMMITTEN wir das normalerweise, 
+# damit der Build überall gleich ist. Falls du es ignorieren willst, entkommentieren:
+# Cargo.lock
+
+# ----------------------------------------------------------------------
+# 🍞 BUN / NODE / FRONTEND
+# ----------------------------------------------------------------------
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build Outputs (Vite, etc.)
+dist/
+build/
+out/
+
+# Bun specific
+# bun.lockb ist binär, aber wichtig für Reproduzierbarkeit -> COMMITTEN!
+# .bun/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun.lock
+
+# ----------------------------------------------------------------------
+# 🐳 DOCKER & DATABASE
+# ----------------------------------------------------------------------
+# Falls du doch mal Volumes in den Ordner mountest statt Docker-Volumes
+pgdata/
+mysql-data/
+mongo-data/
+.docker/
+
+# ----------------------------------------------------------------------
+# ❄️ NIX & TOOLS
+# ----------------------------------------------------------------------
+result
+.direnv/
+
+# ----------------------------------------------------------------------
+# 🖥️ OS & IDEs (Mac/Linux/Windows/VSCode)
+# ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
